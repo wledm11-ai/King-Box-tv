@@ -1,8 +1,8 @@
 name: Build and Release
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -14,25 +14,33 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
       - name: Restore signing key
         run: |
           mkdir -p ~/.android
-          echo "${{ secrets.DEBUG_KEYSTORE_B64 }}" | base64 -d > ~/.android/debug.keystore
+          echo "${{ secrets.DEBUG_KEYSTORE_B64 }}" | tr -d ' \n\r' | base64 -d > ~/.android/debug.keystore
+          ls -l ~/.android/debug.keystore
+          keytool -list -keystore ~/.android/debug.keystore -storepass android
+      - name: Decode binary assets
+        run: |
+          for f in app/src/main/res/font/michroma_regular.ttf app/src/main/res/drawable/tv_banner.png app/src/main/res/mipmap-*/ic_launcher*.png; do base64 -d "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done
       - name: Build APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: gradle assembleDebug --stacktrace
       - name: Read version
         id: ver
         run: |
           V=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
           echo "version=$V" >> "$GITHUB_OUTPUT"
-      - name: Publish release to stream-box
+      - name: Publish release to King-Box-tv
         env:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
         run: |
           gh release create "v${{ steps.ver.outputs.version }}" \
             app/build/outputs/apk/debug/app-debug.apk \
             --repo wledm11-ai/King-Box-tv \
-            --title "Stream Box v${{ steps.ver.outputs.version }}" \
+            --title "KING BOX v${{ steps.ver.outputs.version }}" \
             --notes "Automated build" || \
           gh release upload "v${{ steps.ver.outputs.version }}" \
             app/build/outputs/apk/debug/app-debug.apk \
