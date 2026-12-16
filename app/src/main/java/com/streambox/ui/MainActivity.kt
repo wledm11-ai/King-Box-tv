@@ -136,15 +136,15 @@ import kotlinx.coroutines.delay
  * Demo hero/cards only — no subscription wiring yet.
  */
 
-private val BgBase = Color(0xFF0F0E22)
-private val BgMid = Color(0xFF1A1438)
-private val SurfaceCard = Color(0xFF221E3C)
-private val SurfaceLiveSelected = Color(0xFF27224A)
+private val BgBase = Color(0xFF12100E)
+private val BgMid = Color(0xFF1E1912)
+private val SurfaceCard = Color(0xFF26201A)
+private val SurfaceLiveSelected = Color(0xFF3A2C14)
 private val NeonCyan = Color(0xFFFFB020)
-private val NeonBlue = Color(0xFF2A9DF4)
+private val NeonBlue = Color(0xFFFFB020)
 private val NeonMagenta = Color(0xFFFF7A1A)
 private val LiveRed = Color(0xFFF0252F)
-private val TextSecondary = Color(0xFFD5D2E6)
+private val TextSecondary = Color(0xFFE8DFD2)
 private val TextOnAccent = Color(0xFF0B1020)
 
 private val DisplayFont = FontFamily(Font(R.font.michroma_regular))
@@ -798,15 +798,15 @@ private fun TopBar(sc: Scale, selected: String, onSelect: (String) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(sc.d(44f))
-            .clip(RoundedCornerShape(sc.d(16f)))
-            .background(Color.Black.copy(alpha = 0.42f))
+            .height(sc.d(52f))
+            .clip(RoundedCornerShape(sc.d(26f)))
+            .background(Color.Black.copy(alpha = 0.55f))
             .padding(horizontal = sc.d(14f)),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "STREAM ",
+                text = "KING ",
                 color = Color.White,
                 style = TextStyle(
                     fontFamily = DisplayFont,
@@ -1064,12 +1064,12 @@ private fun DemoCard(sc: Scale, movie: DemoMovie) {
             .width(sc.d(172f))
             .height(sc.d(63f))
             .scale(if (focused) 1.05f else 1f)
-            .clip(RoundedCornerShape(sc.d(12f)))
+            .clip(RoundedCornerShape(sc.d(18f)))
             .background(SurfaceCard)
             .border(
                 width = sc.d(if (focused) 2f else 1f),
                 brush = Brush.horizontalGradient(listOf(NeonCyan, NeonMagenta)),
-                shape = RoundedCornerShape(sc.d(12f))
+                shape = RoundedCornerShape(sc.d(18f))
             )
             .onFocusChanged { focused = it.isFocused }
             .clickable { }
@@ -1676,7 +1676,7 @@ private fun FolderRow(
             .fillMaxWidth()
             .height(sc.d(38f))
             .scale(if (focused) 1.03f else 1f)
-            .clip(RoundedCornerShape(sc.d(10f)))
+            .clip(RoundedCornerShape(sc.d(16f)))
             .background(
                 if (focused) {
                     Brush.horizontalGradient(listOf(NeonCyan, NeonMagenta))
@@ -1694,7 +1694,7 @@ private fun FolderRow(
                     if (selected || focused) listOf(NeonCyan, NeonMagenta)
                     else listOf(Color.White.copy(alpha = 0.12f), Color.White.copy(alpha = 0.12f))
                 ),
-                shape = RoundedCornerShape(sc.d(10f))
+                shape = RoundedCornerShape(sc.d(16f))
             )
             .focusRequester(focusRequester)
             .onFocusChanged { focused = it.isFocused }
@@ -1768,7 +1768,7 @@ private fun ChannelRow(
             .fillMaxWidth()
             .height(sc.d(46f))
             .scale(if (focused) 1.03f else 1f)
-            .clip(RoundedCornerShape(sc.d(10f)))
+            .clip(RoundedCornerShape(sc.d(16f)))
             .background(
                 if (focused) {
                     Brush.horizontalGradient(listOf(NeonCyan, NeonMagenta))
@@ -1786,7 +1786,7 @@ private fun ChannelRow(
                     if (selected || focused) listOf(NeonCyan, NeonMagenta)
                     else listOf(Color.White.copy(alpha = 0.12f), Color.White.copy(alpha = 0.12f))
                 ),
-                shape = RoundedCornerShape(sc.d(10f))
+                shape = RoundedCornerShape(sc.d(16f))
             )
             .focusRequester(focusRequester)
             .onFocusChanged { focused = it.isFocused }
@@ -2276,7 +2276,7 @@ private fun PosterCard(
                 .fillMaxWidth()
                 .aspectRatio(cardAspect)
                 .scale(if (focused) 1.04f else 1f)
-                .clip(RoundedCornerShape(sc.d(11f)))
+                .clip(RoundedCornerShape(sc.d(18f)))
                 .background(SurfaceCard)
                 .border(
                     width = sc.d(if (focused) 2f else 1f),
@@ -2284,7 +2284,7 @@ private fun PosterCard(
                         if (focused) listOf(NeonCyan, NeonMagenta)
                         else listOf(Color.White.copy(alpha = 0.12f), Color.White.copy(alpha = 0.12f))
                     ),
-                    shape = RoundedCornerShape(sc.d(11f))
+                    shape = RoundedCornerShape(sc.d(18f))
                 )
                 .focusRequester(cardFocus)
                 .onFocusChanged {
@@ -2946,13 +2946,13 @@ private fun SeriesDetails(series: DemoFilm, onBack: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(sc.d(104f))
-                    .clip(RoundedCornerShape(sc.d(12f)))
+                    .clip(RoundedCornerShape(sc.d(18f)))
                     .background(Color.White.copy(alpha = 0.04f))
                     .border(
                         width = sc.d(if (plotFocused) 2f else 1f),
                         color = if (plotFocused) NeonCyan
                         else Color.White.copy(alpha = 0.12f),
-                        shape = RoundedCornerShape(sc.d(12f))
+                        shape = RoundedCornerShape(sc.d(18f))
                     )
                     .onFocusChanged { plotFocused = it.isFocused }
                     .onPreviewKeyEvent { event ->
@@ -3087,7 +3087,7 @@ private fun EpisodeRow(
             .fillMaxWidth()
             .height(sc.d(62f))
             .scale(if (focused) 1.02f else 1f)
-            .clip(RoundedCornerShape(sc.d(10f)))
+            .clip(RoundedCornerShape(sc.d(16f)))
             .background(
                 if (focused) {
                     Brush.horizontalGradient(listOf(NeonCyan, NeonMagenta))
@@ -3103,7 +3103,7 @@ private fun EpisodeRow(
                     if (focused) listOf(NeonCyan, NeonMagenta)
                     else listOf(Color.White.copy(alpha = 0.12f), Color.White.copy(alpha = 0.12f))
                 ),
-                shape = RoundedCornerShape(sc.d(10f))
+                shape = RoundedCornerShape(sc.d(16f))
             )
             .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = onClick)
@@ -3319,7 +3319,7 @@ private fun SearchScreen(onNavigate: (String) -> Unit) {
                         .width(sc.d(520f))
                         .height(sc.d(46f))
                         .scale(if (boxFocused) 1.02f else 1f)
-                        .clip(RoundedCornerShape(sc.d(12f)))
+                        .clip(RoundedCornerShape(sc.d(18f)))
                         .background(Color.White.copy(alpha = 0.06f))
                         .border(
                             width = sc.d(if (boxFocused || editing) 2f else 1f),
@@ -3330,7 +3330,7 @@ private fun SearchScreen(onNavigate: (String) -> Unit) {
                                     Color.White.copy(alpha = 0.15f)
                                 )
                             ),
-                            shape = RoundedCornerShape(sc.d(12f))
+                            shape = RoundedCornerShape(sc.d(18f))
                         )
                         .onFocusChanged { boxFocused = it.isFocused }
                         .clickable {
@@ -3498,7 +3498,7 @@ private fun LiveResultCard(sc: Scale, channel: DemoChannel, onClick: () -> Unit 
             .width(sc.d(196f))
             .height(sc.d(96f))
             .scale(if (focused) 1.04f else 1f)
-            .clip(RoundedCornerShape(sc.d(11f)))
+            .clip(RoundedCornerShape(sc.d(18f)))
             .background(SurfaceCard)
             .border(
                 width = sc.d(if (focused) 2f else 1f),
@@ -3506,7 +3506,7 @@ private fun LiveResultCard(sc: Scale, channel: DemoChannel, onClick: () -> Unit 
                     if (focused) listOf(NeonCyan, NeonMagenta)
                     else listOf(Color.White.copy(alpha = 0.12f), Color.White.copy(alpha = 0.12f))
                 ),
-                shape = RoundedCornerShape(sc.d(11f))
+                shape = RoundedCornerShape(sc.d(18f))
             )
             .onFocusChanged { focused = it.isFocused }
             .clickable { onClick() }
@@ -3985,7 +3985,7 @@ private fun SettingToggleRow(
             .fillMaxWidth()
             .height(sc.d(52f))
             .scale(if (focused) 1.015f else 1f)
-            .clip(RoundedCornerShape(sc.d(11f)))
+            .clip(RoundedCornerShape(sc.d(18f)))
             .background(Color.White.copy(alpha = 0.05f))
             .border(
                 width = sc.d(if (focused) 2f else 1f),
@@ -3993,7 +3993,7 @@ private fun SettingToggleRow(
                     if (focused) listOf(NeonCyan, NeonMagenta)
                     else listOf(Color.White.copy(alpha = 0.12f), Color.White.copy(alpha = 0.12f))
                 ),
-                shape = RoundedCornerShape(sc.d(11f))
+                shape = RoundedCornerShape(sc.d(18f))
             )
             .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = onToggle)
@@ -4137,7 +4137,7 @@ private fun QrPairingDialog(
                     contentDescription = "QR code",
                     modifier = Modifier
                         .size(sc.d(220f))
-                        .clip(RoundedCornerShape(sc.d(12f)))
+                        .clip(RoundedCornerShape(sc.d(18f)))
                 )
                 Spacer(modifier = Modifier.height(sc.d(14f)))
                 Text(
@@ -4502,7 +4502,7 @@ private fun FormField(
                 .fillMaxWidth()
                 .height(sc.d(42f))
                 .scale(if (boxFocused) 1.01f else 1f)
-                .clip(RoundedCornerShape(sc.d(11f)))
+                .clip(RoundedCornerShape(sc.d(18f)))
                 .background(Color.White.copy(alpha = 0.06f))
                 .border(
                     width = sc.d(if (boxFocused || editing) 2f else 1f),
@@ -4513,7 +4513,7 @@ private fun FormField(
                             Color.White.copy(alpha = 0.15f)
                         )
                     ),
-                    shape = RoundedCornerShape(sc.d(11f))
+                    shape = RoundedCornerShape(sc.d(18f))
                 )
                 .onFocusChanged { boxFocused = it.isFocused }
                 .clickable {
@@ -4811,7 +4811,7 @@ private fun ApiKeyField(
                     .weight(1f)
                     .height(sc.d(44f))
                     .scale(if (boxFocused) 1.015f else 1f)
-                    .clip(RoundedCornerShape(sc.d(11f)))
+                    .clip(RoundedCornerShape(sc.d(18f)))
                     .background(Color.White.copy(alpha = 0.06f))
                     .border(
                         width = sc.d(if (boxFocused || editing) 2f else 1f),
@@ -4822,7 +4822,7 @@ private fun ApiKeyField(
                                 Color.White.copy(alpha = 0.15f)
                             )
                         ),
-                        shape = RoundedCornerShape(sc.d(11f))
+                        shape = RoundedCornerShape(sc.d(18f))
                     )
                     .onFocusChanged { boxFocused = it.isFocused }
                     .clickable {
@@ -6928,7 +6928,7 @@ private fun PhotoUploadDialog(
                     contentDescription = "QR",
                     modifier = Modifier
                         .size(sc.d(190f))
-                        .clip(RoundedCornerShape(sc.d(10f)))
+                        .clip(RoundedCornerShape(sc.d(16f)))
                         .background(Color.White)
                         .padding(sc.d(8f))
                 )
