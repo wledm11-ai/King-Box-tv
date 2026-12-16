@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KING BOX</string>
+    <!-- The published site this app shows. -->
+    <string name="app_url">https://arabic-octocat-companion.lovable.app/</string>
+</resources>
