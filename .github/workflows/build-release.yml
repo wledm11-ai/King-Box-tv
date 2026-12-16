@@ -14,9 +14,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
       - name: Restore signing key
         run: |
           mkdir -p ~/.android
@@ -25,9 +22,11 @@ jobs:
           keytool -list -keystore ~/.android/debug.keystore -storepass android
       - name: Decode binary assets
         run: |
-          for f in app/src/main/res/font/michroma_regular.ttf app/src/main/res/drawable/tv_banner.png app/src/main/res/mipmap-*/ic_launcher*.png; do base64 -d "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done
+          for f in gradle/wrapper/gradle-wrapper.jar app/src/main/res/font/michroma_regular.ttf app/src/main/res/drawable/tv_banner.png app/src/main/res/mipmap-*/ic_launcher*.png; do base64 -d "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done
       - name: Build APK
-        run: gradle assembleDebug --stacktrace
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
       - name: Read version
         id: ver
         run: |
